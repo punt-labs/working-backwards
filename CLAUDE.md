@@ -334,7 +334,7 @@ Before creating a PR, verify:
 
 **Local review happens before any of this, not after.** See `docs/WORKFLOW.md` § Loop 2 for which review agents apply to what you changed — run them to zero findings before pushing. The remote review below is an automated second opinion on already-clean code; it is not a substitute for local review.
 
-PR review follows punt-kit/standards/pr-review.md: local review (qodo review + silent-failure-hunter + code-reviewer) before the PR, then Qodo and Bugbot once at open, at most two rounds, Copilot only on request.
+PR review follows punt-kit/standards/pr-review.md: local review (Qodo's `start-pre-pr-review` on the Qodo MCP server, never the `qodo` CLI, + silent-failure-hunter + code-reviewer) before the PR, then Qodo and Bugbot once at open, at most two rounds, Copilot only on request.
 
 1. **Create PR** — Push branch, open PR via `mcp__github__create_pull_request`.
 2. **Read all feedback via MCP** — Use `mcp__github__pull_request_read` with `get_reviews` and `get_review_comments` to read Qodo, Bugbot, and CI results. Poll in the background with `/loop`, never in a blocking watch. Prefer MCP GitHub tools over `gh` CLI for all read operations.
